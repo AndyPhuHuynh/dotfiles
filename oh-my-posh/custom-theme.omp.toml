@@ -1,0 +1,109 @@
+version = 4
+final_space = true
+pwd = 'osc99'
+
+[palette]
+  wight    = '#ffffff'
+  pink     = '#f5bde6'
+  red      = '#ed8796'
+  peach    = '#f5a97f'
+  yellow   = '#eed49f'
+  green    = '#a6da95'
+  teal     = '#8bd5ca'
+  blue     = '#8aadf4'
+  lavender = '#b7bdf8'
+  base     = '#24273a'
+
+[upgrade]
+  source = 'cdn'
+  interval = '168h'
+  auto = false
+  notice = false
+
+[[blocks]]
+  type = 'prompt'
+  alignment = 'left'
+
+  [[blocks.segments]]
+    leading_diamond = "╭─"
+    template = '{{.Icon}} '
+    foreground = 'p:wight'
+    powerline_symbol = ''
+    background = 'p:blue'
+    type = 'os'
+    style = 'diamond'
+
+  [[blocks.segments]]
+    template = '{{ .UserName }}@{{ .HostName }}'
+    foreground = 'p:base'
+    powerline_symbol = ''
+    background = 'p:blue'
+    type = 'session'
+    style = 'diamond'
+
+  [[blocks.segments]]
+    template = ' {{ path .Path .Location }}'
+    foreground = 'p:base'
+    powerline_symbol = ''
+    background = 'p:pink'
+    type = 'path'
+    style = 'powerline'
+
+    [blocks.segments.options]
+      folder_icon = '....'
+      home_icon = '~'
+      enable_hyperlink = true
+      style = 'full'
+
+  [[blocks.segments]]
+    type = 'git'
+    style = 'powerline'
+    powerline_symbol = ''
+    
+    foreground = 'p:base'
+    background = 'p:lavender'
+    background_templates = [
+      '{{ if or (.Working.Changed) (.Staging.Changed) }}p:yellow{{ end }}',
+      '{{ if and (gt .Ahead 0) (gt .Behind 0) }}p:red{{ end }}',
+      '{{ if gt .Ahead 0 }}p:green{{ end }}',
+      '{{ if gt .Behind 0 }}p:peach{{ end }}'
+    ] 
+    
+    template = """ {{ .HEAD }}\
+      {{ if .Working.Changed }} {{ .Working.String }}{{ end }}\
+      {{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}\
+      {{ if .Staging.Changed }}  {{ .Staging.String }}{{ end }}\
+    """
+    
+    [blocks.segments.options]
+      branch_icon = ' '
+      cherry_pick_icon = ' '
+      commit_icon = ' '
+      merge_icon = ' '
+      no_commits_icon = ' '
+      rebase_icon = ' '
+      revert_icon = ' '
+      tag_icon = ' '
+
+[[blocks]]
+  type = 'prompt'
+  alignment = 'left'
+  newline = true
+
+  [[blocks.segments]]
+    type = 'text'
+    style = 'plain'
+    foreground = 'p:blue'
+    template = '╰─'
+
+  [[blocks.segments]]
+    type = 'status'
+    style = 'plain'
+    foreground = 'p:green'
+    foreground_templates = [
+      '{{ if ne .Code 0 }}p:red{{ end }}'
+    ]
+    template = '❯ '
+
+    [blocks.segments.options]
+      always_enabled = true
