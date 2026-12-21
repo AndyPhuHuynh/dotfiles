@@ -103,7 +103,7 @@ pwd = 'osc99'
     foreground_templates = [
       '{{ if ne .Code 0 }}p:red{{ end }}'
     ]
-    template = '❯ '
+    template = '❯'
 
     [blocks.segments.options]
       always_enabled = true
