@@ -38,3 +38,6 @@ opt.timeoutlen = 500
 
 -- Editing
 opt.confirm = true
+
+-- Shell
+require("config.options.shell")
