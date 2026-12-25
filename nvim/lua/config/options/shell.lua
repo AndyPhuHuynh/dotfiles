@@ -1,6 +1,8 @@
 local opt = vim.opt
 local async = vim.async
-local await_system = vim.async.wrap(3, vim.system)
+local await_system = async.wrap(3, vim.system)
+
+local platform = require("config.platform")
 
 local function surround_quotes(str)
     return '"' .. str .. '"'
@@ -27,7 +29,7 @@ local function win32_get_shell()
         return surround_quotes(pwsh_path), true
     end
 
-    if vim.fn.executable("powershell") == 1 then
+    if platform.has_executable("powershell") then
         return "powershell", true
     end
 
@@ -62,6 +64,6 @@ local function win32_set_shell()
     end)
 end
 
-if vim.fn.has("win32") == 1 then
+if platform.is_windows then
     win32_set_shell()
 end
