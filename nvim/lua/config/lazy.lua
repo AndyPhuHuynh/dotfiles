@@ -47,7 +47,9 @@ end
 function M.setup()
     if not ensure_lazy_installed() then return end
     vim.opt.rtp:prepend(lazy_path)
-    require("lazy").setup({})
+    require("lazy").setup({
+        { import = "plugins" },
+    })
 end
 
 return M
