@@ -42,5 +42,6 @@ M.has_executable = has_executable
 -- Executable information
 M.git_exists  = M.has_executable("git")
 M.git_version = get_git_version()
+M.lazygit_exists = M.has_executable("lazygit")
 
 return M 

@@ -1,3 +1,13 @@
+local platform = require("config.platform")
+
+local function open_lazygit()
+    if not platform.lazygit_exists then
+        vim.notify("LazyGit is not installed", vim.log.levels.WARNING)
+        return
+    end
+    Snacks.lazygit()
+end
+
 return {
     {
         "folke/snacks.nvim",
@@ -10,7 +20,7 @@ return {
         keys = {
             {
                 "<leader>gg",
-                function() Snacks.lazygit() end,
+                open_lazygit,
                 desc = "Open LazyGit",
             }
         }
