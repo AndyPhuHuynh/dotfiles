@@ -48,7 +48,12 @@ function M.setup()
     if not ensure_lazy_installed() then return end
     vim.opt.rtp:prepend(lazy_path)
     require("lazy").setup({
-        { import = "plugins" },
+        spec = {{ import = "plugins" }},
+        checker = {
+            enabled = true,
+            notify = false,
+            frequency = 86400,
+        }
     })
 end
 
