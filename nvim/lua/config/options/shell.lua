@@ -2,7 +2,7 @@ local opt = vim.opt
 local async = vim.async
 local await_system = async.wrap(3, vim.system)
 
-local platform = require("config.platform")
+local platform = require("utils.platform")
 local powershell = require("utils.powershell")
 
 local function surround_quotes(str)

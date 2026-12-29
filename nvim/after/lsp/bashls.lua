@@ -1,4 +1,4 @@
-local node = require("config.node")
+local node = require("utils.node")
 
 return {
     cmd = node.cmd(

@@ -1,4 +1,4 @@
-local platform = require("config.platform")
+local platform = require("utils.platform")
 
 local function open_lazygit()
     if not platform.lazygit_exists then

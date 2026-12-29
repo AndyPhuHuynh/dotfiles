@@ -1,6 +1,6 @@
 local M = {}
 
-local platform = require("config.platform")
+local platform = require("utils.platform")
 local cache_file = vim.fs.joinpath(platform.nvim_cache_dir, "utils", "pwsh_path")
 local pwsh_not_found_sentinel = "NOT_FOUND"
 

@@ -1,4 +1,4 @@
-local platform = require("config.platform")
+local platform = require("utils.platform")
 local powershell = require("utils.powershell")
 
 local function get_path()

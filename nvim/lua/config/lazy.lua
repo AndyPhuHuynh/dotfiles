@@ -1,6 +1,6 @@
 local M = {}
 
-local platform = require("config.platform")
+local platform = require("utils.platform")
 
 local lazy_path = platform.lazy_path
 local lazy_repo = "https://github.com/folke/lazy.nvim.git"
