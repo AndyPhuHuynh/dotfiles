@@ -3,28 +3,16 @@ local async = vim.async
 local await_system = async.wrap(3, vim.system)
 
 local platform = require("config.platform")
+local powershell = require("utils.powershell")
 
 local function surround_quotes(str)
     return '"' .. str .. '"'
 end
 
-local function get_pwsh_real_path()
-    local result = await_system({
-        "cmd", "/c",
-        "pwsh", "-NoProfile", "-NonInteractive", "-Command", "(Get-Process -Id $pid).Path"
-    }, { text = true, timeout = 5000 })
-
-    if result.code == 0 then
-        return vim.fn.trim(result.stdout)
-    end
-
-    return nil
-end
-
 local function win32_get_shell()
     -- pwsh on path could be an execution alias
     -- neovim does not run execution aliases therefore we need to find the real path to pwsh
-    local pwsh_path = get_pwsh_real_path()
+    local pwsh_path = powershell.get_pwsh_path()
     if pwsh_path then
         return surround_quotes(pwsh_path), true
     end

@@ -2,6 +2,10 @@ local M = {}
 
 local uname = vim.uv.os_uname()
 
+local function is_file_readable(path)
+    return vim.fn.filereadable(path) == 1
+end
+
 local function has_executable(name)
     return vim.fn.executable(name) == 1
 end
@@ -32,12 +36,14 @@ M.is_wsl     = vim.fn.has("wsl")   == 1
 M.is_unix    = vim.fn.has("unix")   == 1
 
 -- Paths
+M.nvim_cache_dir  = vim.fn.stdpath("cache")
 M.nvim_config_dir = vim.fn.stdpath("config")
 M.nvim_data_dir   = vim.fn.stdpath("data")
 M.lazy_path = vim.fs.joinpath(M.nvim_data_dir, "lazy", "lazy.nvim")
 
 -- Wrappers
-M.has_executable = has_executable
+M.has_executable   = has_executable
+M.is_file_readable = is_file_readable 
 
 -- Executable information
 M.git_exists  = M.has_executable("git")
