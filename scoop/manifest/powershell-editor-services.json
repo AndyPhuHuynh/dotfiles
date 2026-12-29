@@ -1,0 +1,7 @@
+{
+    "version": "latest",
+    "description": "PowerShell Editor Services",
+    "homepage": "https://github.com/PowerShell/PowerShellEditorServices",
+    "license": "MIT",
+    "url": "https://github.com/PowerShell/PowerShellEditorServices/releases/latest/download/PowerShellEditorServices.zip"
+}
