@@ -1,5 +1,3 @@
-local M = {}
-
 local platform = require("utils.platform")
 
 local lazy_path = platform.lazy_path
@@ -44,7 +42,7 @@ local function ensure_lazy_installed()
     return true
 end
 
-function M.setup()
+local function main()
     if not ensure_lazy_installed() then return end
     vim.opt.rtp:prepend(lazy_path)
     require("lazy").setup({
@@ -57,4 +55,4 @@ function M.setup()
     })
 end
 
-return M
+main()
