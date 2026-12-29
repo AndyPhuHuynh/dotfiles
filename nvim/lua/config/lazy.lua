@@ -13,7 +13,7 @@ end
 
 local function ensure_lazy_installed()
     if vim.uv.fs_stat(lazy_path) then return true end
-    
+
     if not platform.git_exists then
         installation_failed("'git' is not installed")
         return false
@@ -24,14 +24,14 @@ local function ensure_lazy_installed()
         return false
     end
 
-    vim.notify(string.format("lazy.nvim not found on machine. Installing to: %s", lazy_path), vim.log.levels.INFO)    
-    local clone_result = vim.system({ 
+    vim.notify(string.format("lazy.nvim not found on machine. Installing to: %s", lazy_path), vim.log.levels.INFO)
+    local clone_result = vim.system({
         "git", 
         "clone", 
         "--filter=blob:none",
         "--branch=stable",
         lazy_repo, 
-        lazy_path 
+        lazy_path,
     }, { text = true }):wait()
 
     if clone_result.code ~= 0 then

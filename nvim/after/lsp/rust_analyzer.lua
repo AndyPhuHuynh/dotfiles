@@ -1,4 +1,3 @@
-
 return {
     settings = {
         ["rust-analyzer"] = {

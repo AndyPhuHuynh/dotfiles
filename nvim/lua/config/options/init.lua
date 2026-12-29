@@ -1,43 +1,41 @@
-local opt = vim.opt
-
 -- Appearence
-opt.number = true
-opt.relativenumber = true
-opt.cursorline = true
-opt.signcolumn = "yes"
-opt.termguicolors = true
-opt.wrap = true
+vim.opt.number = true
+vim.opt.relativenumber = true
+vim.opt.cursorline = true
+vim.opt.signcolumn = "yes"
+vim.opt.termguicolors = true
+vim.opt.wrap = true
 
 -- Indentation
-opt.tabstop = 4
-opt.shiftwidth = 4
-opt.softtabstop = -1
-opt.expandtab = true
-opt.autoindent = true
-opt.smarttab = true 
+vim.opt.tabstop = 4
+vim.opt.shiftwidth = 4
+vim.opt.softtabstop = -1
+vim.opt.expandtab = true
+vim.opt.autoindent = true
+vim.opt.smarttab = true
 
 -- Searching
-opt.ignorecase = true
-opt.smartcase = true
-opt.hlsearch = true
-opt.incsearch = true
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+vim.opt.hlsearch = true
+vim.opt.incsearch = true
 
 -- Navigation
-opt.scrolloff = 8
-opt.sidescrolloff = 8
-opt.splitright = true
-opt.splitbelow = true
+vim.opt.scrolloff = 8
+vim.opt.sidescrolloff = 8
+vim.opt.splitright = true
+vim.opt.splitbelow = true
 
 -- Undo
-opt.undofile = true
-opt.undolevels = 9999
+vim.opt.undofile = true
+vim.opt.undolevels = 9999
 
 -- Responsiveness
-opt.updatetime = 250
-opt.timeoutlen = 500
+vim.opt.updatetime = 250
+vim.opt.timeoutlen = 500
 
 -- Editing
-opt.confirm = true
+vim.opt.confirm = true
 
 -- Shell
 require("config.options.shell")

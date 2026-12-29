@@ -1,7 +1,3 @@
-local opt = vim.opt
-local async = vim.async
-local await_system = async.wrap(3, vim.system)
-
 local platform = require("utils.platform")
 local powershell = require("utils.powershell")
 
@@ -25,31 +21,26 @@ local function win32_get_shell()
 end
 
 local function win32_set_powershell_flags()
-    opt.shellcmdflag = table.concat({
+    vim.opt.shellcmdflag = table.concat({
         "-NoLogo -NoProfile -Command",
         "[Console]::InputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new();",
         "$PSDefaultParameterValues['Out-File:Encoding'] = 'utf8';",
         "if ($PSVersionTable.PSVersion -ge [version]'7.2') { $PSStyle.OutputRendering = 'PlainText' };",
     }, " ")
 
-    opt.shellpipe = "> %s 2>&1"
-    opt.shellquote = ""
-    opt.shellxquote = ""
-    opt.shelltemp = false
+    vim.opt.shellpipe = "> %s 2>&1"
+    vim.opt.shellquote = ""
+    vim.opt.shellxquote = ""
+    vim.opt.shelltemp = false
 end
 
 local function win32_set_shell()
-    async.run(function()
-        local shell, is_powershell = win32_get_shell() 
+        local shell, is_powershell = win32_get_shell()
 
-        vim.schedule(function()
-            opt.shell = shell
-
-            if is_powershell then 
-                win32_set_powershell_flags()
-            end
-        end)
-    end)
+        vim.opt.shell = shell
+        if is_powershell then
+            win32_set_powershell_flags()
+        end
 end
 
 if platform.is_windows then

@@ -5,5 +5,5 @@ return {
         "--clang-tidy",
         "--completion-style=detailed",
         "--header-insertion-iwyu",
-    }
+    },
 }

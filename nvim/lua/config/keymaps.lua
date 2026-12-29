@@ -26,7 +26,7 @@ map("x", ">", ">gv", { desc = "Indent right and reselect" })
 -- Editor toggles
 local function toggle_setting(name)
     return function()
-        vim.opt[name] = not vim.opt[name]:get()
+        vim.o[name] = not vim.o[name]
     end
 end
 

@@ -1,5 +1,5 @@
 local group = vim.api.nvim_create_augroup("ConfigAutocmds", {
-    clear = true 
+    clear = true
 })
 
 vim.api.nvim_create_autocmd("TextYankPost", {
