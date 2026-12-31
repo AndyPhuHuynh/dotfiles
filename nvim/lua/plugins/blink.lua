@@ -33,8 +33,23 @@ return {
         },
 
         completion = {
+            list = {
+                selection = {
+                    preselect = false,
+                    auto_insert = false,
+                },
+            },
+            trigger = {
+                show_on_keyword = true,
+                show_on_trigger_character = true,
+                show_in_snippet = true,
+                accept_on_trigger_character = false,
+            },
             documentation = {
-                auto_show = true
+                auto_show = true,
+            },
+            ghost_text = {
+                enabled = true,
             },
         },
 
