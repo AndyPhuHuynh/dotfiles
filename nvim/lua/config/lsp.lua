@@ -1,9 +1,15 @@
-local group = vim.api.nvim_create_augroup("UserLspConfig", {
-    clear = true,
-})
+local group = vim.api.nvim_create_augroup(
+    "UserLspConfig",
+    { clear = true }
+)
 
 local highlight_group = vim.api.nvim_create_augroup(
-    "LspDocumentHighlight",
+    "UserLspDocumentHighlight",
+    { clear = true }
+)
+
+local completion_group = vim.api.nvim_create_augroup(
+    "UserLspNativeCompletion",
     { clear = true }
 )
 
@@ -87,6 +93,27 @@ vim.api.nvim_create_autocmd("LspAttach", {
         if client:supports_method("textDocument/prepareCallHierarchy", event.buf) then
             map("n", "<leader>ci", vim.lsp.buf.incoming_calls, "Incoming calls")
             map("n", "<leader>co", vim.lsp.buf.outgoing_calls, "Outgoing calls")
+        end
+    end
+})
+
+vim.api.nvim_create_autocmd("LspAttach", {
+    group = completion_group,
+    desc = "Enable native LSP completion",
+
+    callback = function(event)
+        local client = vim.lsp.get_client_by_id(event.data.client_id)
+        if not client then return end
+
+        if client:supports_method("textDocument/completion") then
+            vim.lsp.completion.enable(
+                true,
+                client.id,
+                event.buf,
+                {
+                    autotrigger = true,
+                }
+            )
         end
     end
 })

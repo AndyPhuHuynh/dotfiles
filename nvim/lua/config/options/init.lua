@@ -39,3 +39,11 @@ vim.opt.confirm = true
 
 -- Shell
 require("config.options.shell")
+
+-- Completion
+vim.opt.completeopt = {
+    "menu",
+    "menuone",
+    "noselect",
+    "popup",
+}
