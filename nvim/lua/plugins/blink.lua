@@ -26,10 +26,22 @@ return {
 
         keymap = {
             preset = "default",
+            ["<C-k>"] = {
+                "show_signature",
+                "hide_signature",
+                "fallback_to_mappings",
+            },
         },
 
         appearance = {
-            nerd_font_variant = "mono"
+            nerd_font_variant = "mono",
+        },
+
+        signature = {
+            enabled = true,
+            trigger = {
+                enabled = false,
+            },
         },
 
         completion = {
