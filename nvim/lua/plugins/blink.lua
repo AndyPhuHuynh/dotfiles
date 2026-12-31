@@ -43,7 +43,6 @@ return {
                 show_on_keyword = true,
                 show_on_trigger_character = true,
                 show_in_snippet = true,
-                accept_on_trigger_character = false,
             },
             documentation = {
                 auto_show = true,
