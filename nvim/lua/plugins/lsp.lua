@@ -11,5 +11,18 @@ return {
     {
         "neovim/nvim-lspconfig",
         event = { "BufReadPre", "BufNewFile" },
+        dependencies = {
+            "saghen/blink.cmp",
+        },
+        config = function()
+            vim.lsp.enable({
+                "bashls",
+                "clangd",
+                "lua_ls",
+                "neocmake",
+                "rust_analyzer",
+                "powershell_es",
+            })
+        end
     }
 }

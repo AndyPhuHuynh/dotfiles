@@ -123,12 +123,3 @@ vim.api.nvim_create_autocmd("LspDetach", {
         })
     end
 })
-
-vim.lsp.enable({
-    "bashls",
-    "clangd",
-    "lua_ls",
-    "neocmake",
-    "rust_analyzer",
-    "powershell_es",
-})
