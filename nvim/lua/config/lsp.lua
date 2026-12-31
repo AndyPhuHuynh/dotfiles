@@ -97,27 +97,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
 })
 
-vim.api.nvim_create_autocmd("LspAttach", {
-    group = completion_group,
-    desc = "Enable native LSP completion",
-
-    callback = function(event)
-        local client = vim.lsp.get_client_by_id(event.data.client_id)
-        if not client then return end
-
-        if client:supports_method("textDocument/completion") then
-            vim.lsp.completion.enable(
-                true,
-                client.id,
-                event.buf,
-                {
-                    autotrigger = true,
-                }
-            )
-        end
-    end
-})
-
 vim.api.nvim_create_autocmd("LspDetach", {
     group = group,
     desc = "Clean up LSP document highlighting",
