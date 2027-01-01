@@ -5,6 +5,7 @@
   "gitsigns.nvim": { "branch": "main", "commit": "af9d944f1975414b5642cc189fb80af65f04d547" },
   "lazy.nvim": { "branch": "main", "commit": "bd97f99410c0297f142a22fed82620876ac78a49" },
   "lazydev.nvim": { "branch": "main", "commit": "0583847fc59842925555f133113fe920dbce07c8" },
-  "nvim-lspconfig": { "branch": "master", "commit": "37967137030908f63fe654affe22d71cd2abf7d1" },
-  "snacks.nvim": { "branch": "main", "commit": "f0b53692ffae53647b2cfd2627e8d9254994fa04" }
+  "nvim-lspconfig": { "branch": "master", "commit": "785259e47b3c1fd508a86d03c65dd062e8e60301" },
+  "nvim-treesitter": { "branch": "main", "commit": "5cc7f4c105f890c010edd75d70537d2062517b7e" },
+  "snacks.nvim": { "branch": "main", "commit": "b7ad0b6936caf42f8b62602db05b13dcad749783" }
 }
