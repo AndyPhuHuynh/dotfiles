@@ -40,3 +40,28 @@ vim.api.nvim_create_autocmd("FileType", {
         end
     end,
 })
+
+vim.api.nvim_create_autocmd({ "FileType", "BufWinEnter" }, {
+    group = vim.api.nvim_create_augroup(
+        "UserTreesitterFold",
+        { clear = true }
+    ),
+    callback = function(event)
+        local filetype = vim.bo[event.buf].filetype
+        local lang = vim.treesitter.language.get_lang(filetype)
+
+        local has_folds = lang
+            and vim.treesitter.language.add(lang)
+            and vim.treesitter.query.get(lang, "folds") ~= nil
+
+        for win in vim.iter(vim.fn.win_findbuf(event.buf)) do
+            if has_folds then
+                vim.wo[win][0].foldmethod = "expr"
+                vim.wo[win][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+            else
+                vim.wo[win][0].foldmethod = "manual"
+                vim.wo[win][0].foldexpr = "0"
+            end
+        end
+    end,
+})

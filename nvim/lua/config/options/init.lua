@@ -47,3 +47,9 @@ vim.opt.completeopt = {
     "noselect",
     "popup",
 }
+
+-- Folding
+vim.opt.foldenable = true
+vim.opt.foldlevel = 99
+vim.opt.foldlevelstart = 99
+vim.opt.foldcolumn = "0"
