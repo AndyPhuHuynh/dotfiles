@@ -8,11 +8,6 @@ local highlight_group = vim.api.nvim_create_augroup(
     { clear = true }
 )
 
-local completion_group = vim.api.nvim_create_augroup(
-    "UserLspNativeCompletion",
-    { clear = true }
-)
-
 vim.api.nvim_create_autocmd("LspAttach", {
     group = group,
     desc = "Configure buffer-local LSP behavior",
