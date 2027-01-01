@@ -25,3 +25,18 @@ vim.api.nvim_create_autocmd("BufReadPost", {
         end
     end
 })
+
+vim.api.nvim_create_autocmd("FileType", {
+    group = vim.api.nvim_create_augroup(
+        "UserTreesitterHighlight",
+        { clear = true }
+    ),
+    callback = function(event)
+        local lang = vim.treesitter.language.get_lang(event.match)
+        if not lang then return end
+
+        if vim.treesitter.language.add(lang) then
+            vim.treesitter.start(event.buf, lang)
+        end
+    end,
+})
