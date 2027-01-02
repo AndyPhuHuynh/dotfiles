@@ -13,6 +13,7 @@ return {
             "c",
             "cpp",
             "lua",
+            "ocaml",
             "powershell",
             "rust",
 
@@ -38,5 +39,5 @@ return {
             "gitignore",
             "diff",
         })
-    end
+    end,
 }

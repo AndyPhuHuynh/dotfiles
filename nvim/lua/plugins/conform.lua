@@ -50,6 +50,7 @@ return {
             cpp = { "clang_format" },
             cmake = { "cmake_format" },
             lua = { "stylua" },
+            ocaml = { "ocamlformat" },
             rust = { "rustfmt" },
             sh = { "shfmt" },
             ps1 = { lsp_format = "prefer" },
