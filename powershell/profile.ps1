@@ -25,3 +25,10 @@ Set-PSFzfOption `
     -PSReadlineChordReverseHistoryArgs 'Alt+a'
 
 Invoke-Expression (zoxide init powershell | Out-String)
+
+function Update-OpamEnv()
+{
+    (& opam env --switch=default) -split '\r?\n' | ForEach-Object { Invoke-Expression $_ }
+}
+
+Update-OpamEnv
