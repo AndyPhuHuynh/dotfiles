@@ -66,8 +66,8 @@ return {
 
     keys = {
         -- Selection: functions 
-        select("if", "@function.inner", "Inside function"),
-        select("af", "@function.outer", "Around function"),
+        select("im", "@function.inner", "Inside function"),
+        select("am", "@function.outer", "Around function"),
 
         -- Selection: classes  
         select("ic", "@class.inner", "Inside class"),
